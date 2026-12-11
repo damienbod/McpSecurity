@@ -15,7 +15,7 @@
 
 
   <ItemGroup>
-    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />
     <PackageReference Include="Microsoft.Identity.Web" Version="4.19.0" />
   </ItemGroup>
 
