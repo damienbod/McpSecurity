@@ -21,9 +21,9 @@ jobs:
           - project: McpWebClient
             working-directory: src/McpWebClient
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
         dotnet-version: ${{ env.DOTNET_CORE_VERSION }}
     - name: Restore
@@ -35,7 +35,7 @@ jobs:
     - name: Publish
       run: dotnet publish "${{ matrix.working-directory }}" --configuration ${{ env.CONFIGURATION }} --no-build --output "${{ matrix.project }}/published"
     - name: Upload Artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ matrix.project }}
         path: ${{ matrix.project }}/published
@@ -54,12 +54,12 @@ jobs:
             publish-profile-secret: AZURE_WEBAPP_PUBLISH_PROFILE_CEDRIC_CLIENT
     steps:
     - name: Download Artifact
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         name: ${{ matrix.project }}
         path: ${{ matrix.project }}/published
     - name: Deploy to Azure WebApp
-      uses: azure/webapps-deploy@v2
+      uses: azure/webapps-deploy@v3
       with:
         app-name: ${{ matrix.app-name }}
         publish-profile: ${{ secrets[matrix.publish-profile-secret] }}
