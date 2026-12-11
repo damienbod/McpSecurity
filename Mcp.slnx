@@ -9,6 +9,12 @@
     <Project Path="src/ToolsLibrary/ToolsLibrary.csproj" />
     <Project Path="src/UnsecureHttpMcpServer/UnsecureHttpMcpServer.csproj" />
   </Folder>
+  <Folder Name="/FunctionCalling/">
+    <Project Path="src/FunctionCallingDemo/FunctionCallingDemo.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SalesDemo.Tests/SalesDemo.Tests.csproj" />
+  </Folder>
   <Folder Name="/_SolutionItems/">
     <File Path=".github/workflows/azure-webapps-dotnet-core.yml" />
     <File Path="README.md" />
