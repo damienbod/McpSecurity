@@ -19,15 +19,15 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v5
+              uses: actions/checkout@v7
 
-            - name: Set up .NET 10
-              uses: actions/setup-dotnet@v4
+            - name: Set up .NET 11
+              uses: actions/setup-dotnet@v6
               with:
-                  dotnet-version: "10.0.x"
+                  dotnet-version: "11.0.x"
 
             - name: Restore dependencies
-              run: dotnet restore Mcp.sln
+              run: dotnet restore Mcp.slnx
 
             - name: Build solution
-              run: dotnet build Mcp.sln --no-restore --configuration Debug
+              run: dotnet build Mcp.slnx --no-restore --configuration Debug
